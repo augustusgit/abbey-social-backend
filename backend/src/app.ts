@@ -15,7 +15,8 @@ app.set("trust proxy", 1);
 app.use(helmet());
 app.use(
   cors({
-    origin: env.CORS_ORIGIN === "*" ? true : env.CORS_ORIGIN
+    origin: env.CORS_ORIGIN === "*" ? true : env.CORS_ORIGIN,
+    credentials: true
   })
 );
 app.use(morgan(env.NODE_ENV === "production" ? "combined" : "dev"));
